@@ -1956,7 +1956,9 @@ function renderCreate(key, prevKey) {
   const curMNum=parseInt(key.split('-')[1]);
   const tkC=tKeyOf(key);
   const sorted=[...CREATE_INDIV].filter(d=>!isExited(d,curMNum)).sort((a,b)=>(b[mk]??-1)-(a[mk]??-1));
-  const recentMonths=MONTHS.slice(-3);
+  // 選んだ月までの3ヶ月（最新3ヶ月に固定すると、過去の月を選んでも後の月の列が出ていた）
+  const kIdxC=MONTHS.indexOf(key);
+  const recentMonths=MONTHS.slice(Math.max(0,kIdxC-2),kIdxC+1);
   document.getElementById('cIndivTable').innerHTML=`
     <thead><tr>
       <th style="text-align:left">スタッフ</th>
@@ -2037,7 +2039,9 @@ function renderPlus(key, prevKey) {
   const curMNumP=parseInt(key.split('-')[1]);
   const tkP=tKeyOf(key);
   const sorted=[...PLUS_INDIV].filter(d=>!isExited(d,curMNumP)).sort((a,b)=>(b[mk]??-1)-(a[mk]??-1));
-  const recentMonthsP=MONTHS.slice(-3);
+  // 選んだ月までの3ヶ月（CREATE側と同じ）
+  const kIdxP=MONTHS.indexOf(key);
+  const recentMonthsP=MONTHS.slice(Math.max(0,kIdxP-2),kIdxP+1);
   // 表示中の3ヶ月のタグを出す（CREATE側と同じ扱い。tag3〜tag6固定だと7月以降が消えていた）
   function tagHtml(d){
     return recentMonthsP.map(m=>{
