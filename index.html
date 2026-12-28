@@ -14,7 +14,12 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>CREATE GROUP — EXECUTIVE DASHBOARD</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<!-- グラフの部品は外部から読まず同じ場所に置く（2026-12-28：外部が読めないと表・ランキングまで全部空になったため） -->
+<script src="chart-4.4.0.umd.js"></script>
+<script>
+// 部品が読めなくても、表・ランキング・数字は出す（グラフだけ空になる）
+if(!window.Chart){window.Chart=class{destroy(){} update(){}};window.Chart.defaults={};}
+</script>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+JP:wght@100;300;400&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
