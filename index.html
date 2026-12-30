@@ -1619,7 +1619,7 @@ function renderLeadBoard(key){
 }
 
 // ============================================================
-// 新規と顧客数の対比。「新規が入っているのに顧客数が減る」を言葉にする。
+// 新規と顧客数を並べる。数え方が揃っているか未確認なので、増減の事実だけを書き、離脱とは書かない。
 // 離脱の概算は 新規 − 顧客数の増減 だが、新規が顧客数を上回る月は
 // 両者の数え方が揃っていないということなので、数字を出さずにその旨を書く。
 // ============================================================
@@ -1630,13 +1630,13 @@ function churnNote(storeKey, key){
   if(!prev||prev.custC==null) return '<span style="color:#777">前月の顧客数がないため、増減はまだ出せません</span>';
   if(cur.custNoCompare) return `<span style="color:#777">顧客数は ${cur.custC}名（資料の値のまま）。前月 ${prev.custC}名とは資料の数え方が揃っていないため、増減は出していません</span>`;
   const delta=cur.custC-prev.custC;
-  const head=`新規 ${cur.newC}名が入って、顧客数は ${prev.custC} → ${cur.custC}名（`+
+  const head=`新規は ${cur.newC}名、顧客数は ${prev.custC} → ${cur.custC}名（`+
              `<span class="${delta>0?'up':delta<0?'down':'flat'}">${delta>0?'+':delta===0?'±':''}${delta}</span>）。`;
   const tail=delta<0
-    ? '<span class="down">新規を足してなお減っている＝既存客が同数以上抜けている</span>という読み方になります。'
+    ? '顧客数は前月より減っています。'
     : delta===0
-    ? '新規は入っていますが、顧客数は前月と同じです。'
-    : '新規の流入が既存客の抜けを上回った月です。';
+    ? '顧客数は前月と同じです。'
+    : '顧客数は前月より増えています。';
   return head+tail+
     '<div style="font-size:10px;color:#777;margin-top:7px;line-height:1.6">'+
     '離脱した実数は出していません。新規と顧客数で数え方（人／組、来店実数／担当客数）が揃っているか未確認のため、'+
